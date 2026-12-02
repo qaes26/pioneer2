@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الريادة والابتكار | إعداد قيس الجازي</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f8f5f0',
+                            100: '#efe8dd',
+                            200: '#dfd1bd',
+                            300: '#c9b191',
+                            400: '#ad8b60',
+                            500: '#8b5a2b',
+                            600: '#704214',
+                            700: '#5c3317',
+                            900: '#3e2723',
+                        },
+                        dark: {
+                            bg: '#121212',
+                            paper: '#1e1e1e',
+                            card: '#252525',
+                            border: '#333333'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s;
+            background-color: #e4dbca;
+            background-image: radial-gradient(rgba(139, 90, 43, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .dark body {
+            background-color: #121212;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        .book-page {
+            box-shadow: -10px 0 25px rgba(0,0,0,0.06), 10px 0 25px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        .book-spine {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 38px;
+            background: linear-gradient(to left, rgba(0,0,0,0.11) 0%, rgba(0,0,0,0.03) 18%, rgba(0,0,0,0) 100%);
+            border-right: 2px solid rgba(139,90,43,0.16);
+            z-index: 10;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            pointer-events: none;
+        }
+        .dark .book-spine {
+            background: linear-gradient(to left, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0) 100%);
+            border-right-color: #000;
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 4px;
+            background: #8b5a2b;
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 2.25rem;
+            margin-right: 0.75rem;
+            border-right: 3px double #8b5a2b;
+        }
+        .dark .timeline { border-right-color: #ad8b60; }
+        .timeline-item { position: relative; margin-bottom: 1.75rem; }
+        .timeline-dot {
+            position: absolute;
+            right: -3.05rem;
+            top: 0.25rem;
+            width: 1.4rem;
+            height: 1.4rem;
+            background-color: #fcf9f2;
+            border: 3px solid #8b5a2b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .dark .timeline-dot { background-color: #1e1e1e; border-color: #ad8b60; }
+        .timeline-dot::after {
+            content: '';
+            width: 0.45rem;
+            height: 0.45rem;
+            background-color: #8b5a2b;
+            border-radius: 50%;
+        }
+
+        .leader-dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted #a39581;
+            margin: 0 10px;
+            position: relative;
+            top: -5px;
+        }
+        .dark .leader-dots { border-bottom-color: #555; }
+
+        .term-badge {
+            background: rgba(139, 90, 43, 0.12);
+            color: #5c3317;
+            padding: 0.08rem 0.45rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .dark .term-badge {
+            background: rgba(173, 139, 96, 0.2);
+            color: #f3d5a5;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #efe8dd; }
+        .dark ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #8b5a2b; }
+        ::-webkit-scrollbar-thumb:hover { background: #5c3317; }
+    </style>
+</head>
+<body class="text-slate-800 dark:text-slate-200 antialiased">
+
+    <div id="progress-bar"></div>
+
+    <button id="backToTop" aria-label="العودة للأعلى" class="fixed bottom-6 left-6 bg-primary-600 text-white w-12 h-12 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-primary-700 hover:scale-110 z-50 flex items-center justify-center">
+        <i class="fas fa-chevron-up text-lg"></i>
+    </button>
+
+    <!-- Simple Top Navbar (Matching skills-life-5) -->
+    <nav class="fixed top-0 w-full z-40 bg-[#f8f5f0]/95 dark:bg-[#1a1a1a]/95 backdrop-blur shadow-md border-b-2 border-primary-500/30 transition-colors">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <a href="#top" class="flex items-center gap-3">
+                    <div class="text-primary-600 dark:text-primary-400">
+                        <i class="fas fa-book-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg font-sans text-primary-900 dark:text-primary-100">الريادة والابتكار</h1>
+                        <p class="text-[11px] text-primary-600 dark:text-primary-400 font-medium">إعداد: قيس الجازي</p>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-3">
+                    <a href="#toc" class="text-xs sm:text-sm font-sans font-bold text-primary-800 dark:text-primary-300 hover:text-primary-600 px-3 py-1.5 rounded-md border border-primary-300 dark:border-slate-700 transition">
+                        <i class="fas fa-list-ul ml-1"></i> الفهرس
+                    </a>
+                    <button id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري" class="p-2 w-9 h-9 flex items-center justify-center rounded-full border border-primary-300 dark:border-slate-600 text-primary-700 dark:text-amber-300 hover:bg-primary-100 dark:hover:bg-slate-800 transition">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Centered Book Container (Matching skills-life-5) -->
+    <div id="top" class="pt-24 pb-16 px-3 sm:px-6">
+        <main class="max-w-4xl mx-auto bg-[#fcf9f2] dark:bg-dark-paper book-page rounded-lg min-h-screen relative font-serif text-lg leading-relaxed text-slate-800 dark:text-slate-300 border border-primary-300/60 dark:border-dark-border">
+            
+            <div class="book-spine"></div>
+
+            <div class="p-6 sm:p-10 md:p-14 lg:px-16 z-20 relative">
+
+                <!-- Header -->
+                <header class="text-center mb-14 fade-in-up border-b-4 border-double border-primary-700 dark:border-primary-500 pb-9">
+                    <p class="text-sm font-sans font-bold text-primary-600 dark:text-primary-400 mb-3 tracking-wide">المقرر الأكاديمي — حتى صفحة 71</p>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-sans font-black mb-5 text-primary-900 dark:text-white leading-tight">
+                        الريادة والابتكار
+                    </h1>
+                    <div class="flex items-center justify-center gap-4 text-slate-500 dark:text-slate-400 mb-6">
+                        <hr class="w-16 border-primary-500">
+                        <i class="fas fa-feather-alt text-primary-500 text-xl"></i>
+                        <hr class="w-16 border-primary-500">
+                    </div>
+                    <p class="text-lg sm:text-xl max-w-2xl mx-auto text-slate-700 dark:text-slate-300">
+                        ملخص وشرح شامل ومنظم لموضوعات مقرر الريادة والابتكار حتى الصفحة 71، مُعد بدقة لمساعدتك على الفهم والمراجعة السريعة للامتحان.
+                    </p>
+                </header>
+
+                <!-- Table of Contents -->
+                <section id="toc" class="fade-in-up scroll-mt-24 mb-16 bg-[#fdfaf1] dark:bg-dark-card/70 p-6 sm:p-8 rounded-sm border border-primary-300 dark:border-slate-700 shadow-inner relative">
+                    <div class="absolute top-3 right-3 w-2 h-2 rounded-full bg-primary-400"></div>
+                    <div class="absolute top-3 left-3 w-2 h-2 rounded-full bg-primary-400"></div>
+                    <div class="absolute bottom-3 right-3 w-2 h-2 rounded-full bg-primary-400"></div>
+                    <div class="absolute bottom-3 left-3 w-2 h-2 rounded-full bg-primary-400"></div>
+
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold mb-6 text-center text-primary-900 dark:text-white">
+                        <i class="fas fa-list-ul ml-2 text-primary-600"></i> فهرس المحتويات
+                    </h2>
+
+                    <ul class="space-y-3.5 font-sans font-medium text-slate-700 dark:text-slate-300 text-base px-1 sm:px-6">
+                        <li class="flex items-end"><a href="#unit-1" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>١. مفهوم التفكير ومهاراته</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 34 – 38</span></li>
+                        <li class="flex items-end"><a href="#unit-2" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٢. استراتيجيات وطرق تنمية التفكير الابتكاري ومراحله</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 38 – 39</span></li>
+                        <li class="flex items-end"><a href="#unit-3" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٣. طرق التفكير الإبداعي: قبعات التفكير الست</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 41 – 47</span></li>
+                        <li class="flex items-end"><a href="#unit-4" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٤. العصف الذهني</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 47 – 48</span></li>
+                        <li class="flex items-end"><a href="#unit-5" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٥. أسلوب سكامبر (SCAMPER)</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 48 – 49</span></li>
+                        <li class="flex items-end"><a href="#unit-6" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٦. أسلوب الاسترخاء الذهني والبدني</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 49 – 50</span></li>
+                        <li class="flex items-end"><a href="#unit-7" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٧. أدوات التفكير الإبداعي</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 50 – 52</span></li>
+                        <li class="flex items-end"><a href="#unit-8" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٨. تقييم الأفكار وانتقاء الأفضل</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 53 – 55</span></li>
+                        <li class="flex items-end"><a href="#unit-9" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>٩. أهمية تقييم الأفكار</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 55</span></li>
+                        <li class="flex items-end"><a href="#unit-10" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>١٠. الأدوات الشائعة لتقييم الأفكار الإبداعية</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 55 – 71</span></li>
+                        <li class="flex items-end"><a href="#unit-11" class="hover:text-primary-600 transition"><i class="fas fa-bookmark text-primary-500 ml-2 text-xs"></i>١١. تصنيفات الابتكار وجداول المقارنة</a><div class="leader-dots"></div><span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400 text-sm">ص 28 – 33</span></li>
+                    </ul>
+                </section>
+
+                <!-- ==================== UNIT 1 ==================== -->
+                <section id="unit-1" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">١</span>
+                        مفهوم التفكير ومهاراته <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 34 – 38)</span>
+                    </h2>
+
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">أولاً: تعريف التفكير</h3>
+                        <div class="bg-white dark:bg-dark-card p-5 rounded-lg border-r-4 border-primary-600 shadow-sm mb-4 space-y-2">
+                            <p><span class="term-badge">التفكير لغةً (المعجم الوجيز):</span> فكّر في الأمر أي <strong>إعمال العقل فيه</strong>.</p>
+                            <p class="text-xl font-bold text-primary-900 dark:text-primary-200"><span class="term-badge">تعريف التفكير:</span> إعمال العقل في مشكلة للتوصل إلى حلها.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                            <div class="bg-primary-50/70 dark:bg-dark-card/80 p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-primary-900 dark:text-primary-200 mb-1">تعريف ماير (الحبابي، 2020):</h4>
+                                <p class="text-slate-700 dark:text-slate-300">هو ما يحدث عندما يحاول الفرد أن يفكر في حل مشكلة ما.</p>
+                            </div>
+                            <div class="bg-primary-50/70 dark:bg-dark-card/80 p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-primary-900 dark:text-primary-200 mb-1">تعريف جروان (أبو شقير، 2022):</h4>
+                                <p class="text-slate-700 dark:text-slate-300">سلسلة من النشاطات العقلية يقوم بها الدماغ عندما يتعرض لمثير يتم استقباله عن طريق واحد أو أكثر من الحواس الخمس (اللمس، البصر، السمع، الشم، الذوق).</p>
+                            </div>
+                            <div class="bg-primary-50/70 dark:bg-dark-card/80 p-4 rounded-lg border border-primary-200 dark:border-slate-700 md:col-span-2">
+                                <h4 class="font-bold text-primary-900 dark:text-primary-200 mb-1">تعريف شامل (بني ياسين، 2022):</h4>
+                                <p class="text-slate-700 dark:text-slate-300">الجهد أو النشاط العقلي الذي يبذله الفرد عند النظر إلى الأمور ويأخذ صوراً مختلفة كالمقارنة والاستنباط والتحليل والتركيب والتقويم واتخاذ القرار؛ وهو جملة العمليات العقلية التي تجري داخل دماغ الإنسان بهدف الربط بين الحقائق والمفاهيم والمبادئ والبيانات وتوظيفها في حل المشكلات.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ثانياً: التفكير في الإسلام</h3>
+                        <p class="mb-4 text-justify">
+                            التفكير نعمة من نعم الله على الإنسان وميّزه به عن باقي المخلوقات، وجعله الإسلام <span class="term-badge">مناط التكليف والمسؤولية</span>. وورد مفهوم التفكير في القرآن الكريم بعدة معانٍ هي: <strong>النظر، والإبصار، والتعقّل، والتأمل، والتدبر</strong>.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#fdfaf1] dark:bg-dark-card p-4 rounded-lg border border-primary-300 dark:border-slate-700 space-y-2 text-base">
+                                <strong class="font-sans text-sm text-primary-800 dark:text-primary-300 block">من القرآن الكريم:</strong>
+                                <p>﴿ قُلِ انظُرُوا مَاذَا فِي السَّمَاوَاتِ وَالْأَرْضِ وَمَا تُغْنِي الْآيَاتُ وَالنُّذُرُ عَن قَوْمٍ لَّا يُؤْمِنُونَ ﴾ <span class="text-xs font-sans text-primary-600">(يونس: 101)</span></p>
+                                <p>﴿ أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ ﴾ <span class="text-xs font-sans text-primary-600">(الغاشية: 17)</span></p>
+                                <p>﴿ وَفِي أَنفُسِكُمْ أَفَلَا تُبْصِرُونَ ﴾ <span class="text-xs font-sans text-primary-600">(الذاريات: 21)</span></p>
+                            </div>
+                            <div class="bg-[#fdfaf1] dark:bg-dark-card p-4 rounded-lg border border-primary-300 dark:border-slate-700 text-base">
+                                <strong class="font-sans text-sm text-primary-800 dark:text-primary-300 block mb-2">من السنة النبوية الشريفة:</strong>
+                                <p>كان الرسول ﷺ يحرص على حثّ أصحابه على التفكير والمقارنة بين الأشياء (حاج الملك، 2022؛ دناوي، 2008). وقال ﷺ لبلال عند نزول قوله تعالى: ﴿ إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِّأُولِي الْأَلْبَابِ ﴾ <span class="text-xs font-sans text-primary-600">(آل عمران: 190)</span>: <strong>«ويل لمن قرأها ولم يتفكر»</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ثالثاً: خصائص عملية التفكير</h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-sm mb-3">
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>1.</strong> نشاط عقلي غير ملموس وغير مرئي.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>2.</strong> يشتمل على عمليات معرفية كالتذكر والفهم والتخيل.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>3.</strong> ينشأ من عوامل خارجية ويتم وفق عوامل داخلية تؤدي للسلوك الذي يحل المشكلة.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>4.</strong> يُستدل على التفكير بالسلوك الظاهر.</li>
+                        </ul>
+                        <p class="text-sm font-sans text-slate-600 dark:text-slate-400">
+                            كما عرّفت <strong>ريحانة القحطاني (2021)</strong> التفكير المنتج بأنه عملية ديناميكية تراكمية ذات هدف تحدث داخل الدماغ نتيجة تفاعل البنية المعرفية لإنتاج أفكار جديدة ثم تحليلها وتقويمها، وعرّفه <strong>شاهين (2020)</strong> بأنه عملية ذهنية يتفاعل فيها الإدراك الحسي مع الخبرة للوصول إلى نتائج غير مألوفة.
+                        </p>
+                    </div>
+
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">رابعاً: مفهوم المهارة</h3>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700 text-justify">
+                            <span class="term-badge">المهارة:</span> سلسلة متتابعة من الإجراءات التي يمكن ملاحظتها مباشرة أو بصورة غير مباشرة، يمارسها المتعلم بهدف أداء مهمة ما وفق خطوات ثابتة ومنظمة ومتسلسلة ومتدرجة. وتكون المهارة <strong>معرفية</strong> أو <strong>نفس حركية</strong> أو <strong>حس حركية</strong>، وتعتمد في التدريب على <strong>التكرار والإعادة</strong> وتحليل المهارة إلى خطوات محددة ومعايير أداء.
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">خامساً: مهارات التفكير الابتكاري/الإبداعي (نور بني ياسين، 2022)</h3>
+                        <div class="space-y-3.5 font-sans text-sm">
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-amber-600 shadow-sm">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white mb-2">1. مهارة الطلاقة (الكم والسرعة)</h4>
+                                <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                                    <li><strong>الطلاقة اللفظية:</strong> القدرة والسهولة والسرعة في إنتاج الكلمات والوحدات التعبيرية المنطوقة واستحضارها بما يتناسب مع الموقف.</li>
+                                    <li><strong>الطلاقة الفكرية (طلاقة المعاني والأفكار):</strong> القدرة والسرعة في التوصل إلى أعداد كبيرة من المعاني أو الأفكار حول موضوع معين في وقت محدد.</li>
+                                    <li><strong>طلاقة الأشكال والرسومات:</strong> القدرة والسرعة في تغيير الأشكال بإضافات بسيطة، والقدرة على الرسم السريع عند الاستجابة لمثير بصري.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-blue-600 shadow-sm">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white mb-1">2. مهارة المرونة (التنوع لا الكم)</h4>
+                                <p class="text-slate-700 dark:text-slate-300">القدرة على توليد أفكار متنوعة أو حلول جديدة غير تقليدية، وتوجيه مسار التفكير أو تحويله استجابة لتغير المثير أو متطلبات الموقف؛ والتركيز فيها على <strong>تنوع الأفكار وليس على كمّها</strong>.</p>
+                            </div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-purple-600 shadow-sm">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white mb-1">3. مهارة الأصالة (الجِدة والندرة)</h4>
+                                <p class="text-slate-700 dark:text-slate-300">القدرة على إنتاج أفكار غير مألوفة ومميزة ولم يسبق إليها أحد. <strong>أمثلة الكتاب:</strong> محاولة عباس بن فرناس الطيران بوضع الريش على جسمه، واكتشاف نيوتن للجاذبية الأرضية.</p>
+                            </div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-emerald-600 shadow-sm">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white mb-1">4. مهارة التوسع وإدراك التفاصيل (الإفاضة والتوسع)</h4>
+                                <p class="text-slate-700 dark:text-slate-300">القدرة على إضافة تفاصيل جديدة ومتنوعة لفكرة أو مشكلة أو منتج من أجل تطويرها أو تنفيذها. <strong>مثال الكتاب:</strong> ما التحسينات التي يمكن إضافتها لجعل عملك يسير على نحو أفضل؟</p>
+                            </div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-rose-600 shadow-sm">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white mb-1">5. مهارة الحساسية للمشكلات أو الظواهر</h4>
+                                <p class="text-slate-700 dark:text-slate-300">القدرة على إدراك مواطن الضعف أو الجهل أو النقص في الموقف أو المشكلة أو المنتج من خلال النظر بطريقة غير عادية من زوايا مختلفة.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">المهارة</th><th class="p-3">محور التركيز</th><th class="p-3">الفرق المميّز</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">الطلاقة</td><td class="p-3">الكم والسرعة</td><td class="p-3">أكبر عدد من الكلمات أو الأفكار أو الأشكال في وقت محدد</td></tr>
+                                    <tr><td class="p-3 font-bold">المرونة</td><td class="p-3">التنوع وتغيير المسار</td><td class="p-3">أفكار متنوعة غير تقليدية (التركيز على التنوع لا الكم)</td></tr>
+                                    <tr><td class="p-3 font-bold">الأصالة</td><td class="p-3">الجِدة والندرة</td><td class="p-3">أفكار غير مألوفة لم يسبق إليها أحد</td></tr>
+                                    <tr><td class="p-3 font-bold">التوسع</td><td class="p-3">التفاصيل والتحسين</td><td class="p-3">إضافة تفاصيل جديدة لتطوير الفكرة أو تنفيذها</td></tr>
+                                    <tr><td class="p-3 font-bold">الحساسية للمشكلات</td><td class="p-3">اكتشاف النقص</td><td class="p-3">إدراك مواطن الضعف أو الخلل من زوايا مختلفة</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 2 ==================== -->
+                <section id="unit-2" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٢</span>
+                        استراتيجيات ومراحل التفكير الابتكاري <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 38 – 39)</span>
+                    </h2>
+
+                    <div class="mb-7 font-sans text-sm">
+                        <h3 class="text-lg font-bold text-primary-800 dark:text-primary-300 mb-3">ما يجب القيام به قبل اتباع أي استراتيجية:</h3>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">• التخلص أو التمرد على التفكير التقليدي (التخلص من القيود).</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">• السعي الجاد بالتفكير بشيء جديد له قيمة تطويرية عالية.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">• الإسراع بإيجاد بدائل من خلال التفكير الجانبي أو الجاد.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">• تحديد استراتيجية تنظم عمل مهارات التفكير وفق خطوات ومسارات محددة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-7 bg-primary-50/70 dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700 font-sans text-sm">
+                        <h3 class="font-bold text-primary-900 dark:text-primary-200 mb-2">القدرات العقلية للتفكير الإبداعي (جليفورد 1959):</h3>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li><strong>القدرات المعرفية:</strong> تتضمن التمييز والوعي بعناصر المشكلة.</li>
+                            <li><strong>القدرات التقويمية:</strong> تدل على الخبرة في التقويم المنطقي والتقويم الإدراكي.</li>
+                            <li><strong>القدرات الإنتاجية:</strong> تشمل مهارات التفكير الابتكاري وأهمها الطلاقة والمرونة والأصالة.</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-4">مراحل التفكير الابتكاري/الإبداعي (الخليلي، 2022):</h3>
+                    <div class="timeline font-sans text-sm">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white">1. مرحلة الإعداد (Preparation)</h4>
+                                <p class="text-slate-700 dark:text-slate-300 mt-1">يتم فيها تجميع وتحليل كافة البيانات والمعلومات المتعلقة بالمشكلة محل الدراسة.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white">2. مرحلة الحضانة (Incubation)</h4>
+                                <p class="text-slate-700 dark:text-slate-300 mt-1">مرحلة تُنظَّم فيها الأفكار التي لها علاقة بالفكرة داخل العقل.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white">3. مرحلة الإلهام والإشراق (Illumination)</h4>
+                                <p class="text-slate-700 dark:text-slate-300 mt-1">مرحلة انطلاق وانبثاق الفكرة الجديدة أو الحل الأمثل للمشكلة.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item mb-0">
+                            <div class="timeline-dot"></div>
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-base text-primary-900 dark:text-white">4. مرحلة التحقق (Verification)</h4>
+                                <p class="text-slate-700 dark:text-slate-300 mt-1">يتم فيها الحصول على نتيجة وحل للمشكلة والتأكد من فاعليته.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 3 ==================== -->
+                <section id="unit-3" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٣</span>
+                        طرق التفكير الإبداعي: قبعات التفكير الست <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 41 – 47)</span>
+                    </h2>
+
+                    <p class="mb-5 text-justify">
+                        ابتكرها الطبيب <span class="term-badge">إدوارد دي بونو</span> مستفيداً من معلوماته الطبية عن المخ. وهي <strong>قبعات نفسية وليست حقيقية</strong> تهدف إلى تنظيم التفكير وتدريب الإنسان على ممارسة كل نمط على حدة تجنباً لـ<em>مصيدة تشويش الأفكار</em>.
+                    </p>
+
+                    <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700 mb-6">
+                        <table class="w-full text-sm font-sans text-right">
+                            <thead class="bg-primary-700 text-white">
+                                <tr><th class="p-3">القبعة</th><th class="p-3">نمط التفكير</th><th class="p-3">الشرح وسمات مرتديها</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                <tr>
+                                    <td class="p-3 font-bold">⬜ البيضاء</td>
+                                    <td class="p-3 font-semibold">الحيادي والموضوعي</td>
+                                    <td class="p-3">تركز على الحقائق والبيانات والأرقام والإحصاءات؛ مرتديها ينصت جيداً، متجرد من العواطف، يجيب إجابات مباشرة ومحددة، ويمثل <strong>دور الحاسوب</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-red-700 dark:text-red-400">🟥 الحمراء</td>
+                                    <td class="p-3 font-semibold">العاطفي والحدس</td>
+                                    <td class="p-3">تقوم على المشاعر والعواطف والحدس والجوانب الأخلاقية والإنسانية حتى لو لم تُدعم بالحقائق المنطقية؛ يقول مرتديها: «هذا هو شعوري نحو الموضوع».</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold">⬛ السوداء</td>
+                                    <td class="p-3 font-semibold">الحذر والتشاؤم والنقد</td>
+                                    <td class="p-3">تركز على المخاطر والخسائر والمصاعب والنقد والحيطة (مطلوبة عند اتخاذ القرارات)؛ مرتديها متشائم، ينتقد الأداء دائماً، ويركز على العوائق والتجارب الفاشلة.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-amber-700 dark:text-amber-400">🟨 الصفراء</td>
+                                    <td class="p-3 font-semibold">المتفائل والإيجابي</td>
+                                    <td class="p-3">تركز على الفوائد والإيجابيات والنتائج والجدوى الاقتصادية والفرص؛ مرتديها متفائل <strong>ولا يستعمل المشاعر بل يستعمل المنطق بصورة إيجابية</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-emerald-700 dark:text-emerald-400">🟩 الخضراء</td>
+                                    <td class="p-3 font-semibold">الإبداعي والابتكاري</td>
+                                    <td class="p-3">تشجع التفكير الإبداعي واستكشاف البدائل وتحمل المخاطرة والسعي للتطوير؛ عباراتها: <em>ماذا لو، هل، كيف، ربما</em>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-blue-700 dark:text-blue-400">🟦 الزرقاء</td>
+                                    <td class="p-3 font-semibold">الشمولي الموجه (القائد)</td>
+                                    <td class="p-3">لأن السماء زرقاء تغطي كل شيء؛ تنظم جدول الأعمال، تلخص الاستنتاجات، تصدر القرار، وتدير عملية التفكير وتتقبل وتحترم جميع القبعات.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h3 class="font-bold text-primary-900 dark:text-white mb-2">أهمية قبعات التفكير الست:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                                <li>تقلل من الصراعات بين الأفراد.</li>
+                                <li>تجعل من الاجتماعات فائدة أكثر.</li>
+                                <li>تساهم في بناء الفرق الفاعلة.</li>
+                                <li>تحسّن من طرق التواصل والتفاهم بين الأفراد.</li>
+                                <li>تشجع الإبداع والابتكار.</li>
+                                <li>يمكن استخدامها على مستوى الأفراد والجماعات.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-primary-50/70 dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h3 class="font-bold text-primary-900 dark:text-white mb-2">كيفية استخدامها:</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                يبدأ الاجتماع بالزرقاء (جدول الأعمال)، ثم البيضاء (جمع الحقائق)، ثم الخضراء (توليد البدائل)، ثم الصفراء (الفوائد) فالسوداء (المخاطر)، ثم الحمراء (الشعور العام)، وأخيراً الزرقاء للتلخيص وإصدار القرار.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 4 ==================== -->
+                <section id="unit-4" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٤</span>
+                        العصف الذهني (Brain Storming) <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 47 – 48)</span>
+                    </h2>
+
+                    <div class="bg-white dark:bg-dark-card p-5 rounded-lg border-r-4 border-primary-600 shadow-sm mb-5 space-y-2">
+                        <p>من أفكار <span class="term-badge">أوزبورن (Osborn)</span>، ومن مصطلحاته المرادفة: <em>قدح الذهن، واستمطار الدماغ</em>.</p>
+                        <p><strong>التعريف:</strong> عملية ذهنية تقوم على استدرار الأفكار بطريقة منطوقة لتوليد أفكار إبداعية جديدة بطريقة جماعية أو فردية. وعرّفته <strong>ختام سحيمات (2010)</strong> بأنه «توليد وإنتاج أفكار وآراء إبداعية من الأفراد والمجموعات لحل مشكلة معينة».</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm mb-4">
+                        <div class="bg-primary-50/70 dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h3 class="font-bold text-primary-900 dark:text-white mb-2">شروط العصف الذهني الخمسة:</h3>
+                            <ol class="list-decimal list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                <li>عدم تأجيل الأفكار.</li>
+                                <li>عدم انتقاد الأفكار.</li>
+                                <li>الاستفادة من أفكار الآخرين.</li>
+                                <li>كلما كانت الفكرة غير مألوفة كلما كانت أفضل.</li>
+                                <li>تُعلَّق الأفكار أمام الجميع.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h3 class="font-bold text-primary-900 dark:text-white mb-2">مبادئ العصف الذهني الستة:</h3>
+                            <ol class="list-decimal list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                <li><strong>حرية التفكير:</strong> السماح لجميع الأفكار بالظهور مهما كان نوعها.</li>
+                                <li><strong>البعد عن النقد والتقويم المبكر:</strong> تأجيل النقد حتى نهاية الجلسة لئلا يمنع ولادة أفكار أخرى.</li>
+                                <li><strong>توفير مناخ وبيئة تعلم مناسبة:</strong> تشجع على طرح المزيد من الأفكار.</li>
+                                <li><strong>توليد أكبر كم من الأفكار.</strong></li>
+                                <li><strong>إشراك الجميع</strong> في طرح الأفكار وتطويرها.</li>
+                                <li><strong>التوحيد والمزاوجة بين الأفكار</strong> للوصول للأفكار الأفضل.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fdfaf1] dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700 font-sans text-sm">
+                        <strong class="text-primary-900 dark:text-primary-200">مثال تطبيقي:</strong> عند بحث حلول لتقليل الازدحام في كافيتيريا الجامعة، يطرح الطلبة جميع المقترحات على السبورة خلال 15 دقيقة دون نقد (تطبيق طلب مسبق، توزيع أكشاك متنقلة، تمديد وقت الاستراحة)، ثم تُدمج وتُقيَّم الأفكار بعد انتهاء الجلسة لاختيار الأفضل.
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 5 ==================== -->
+                <section id="unit-5" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٥</span>
+                        أسلوب سكامبر (SCAMPER) <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 48 – 49)</span>
+                    </h2>
+
+                    <p class="mb-5 text-justify">
+                        طوّرها <span class="term-badge">روبرت إيبرلي</span> في بداية السبعينات مستفيداً من فكرة العصف الذهني لأوزبورن، وتقوم على افتراض أن <strong>«كل ما هو جديد هو في الأصل تعديل على شيء كان موجوداً من قبل»</strong>.
+                    </p>
+
+                    <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                        <table class="w-full text-sm font-sans text-right">
+                            <thead class="bg-primary-700 text-white">
+                                <tr><th class="p-3 w-14 text-center">الحرف</th><th class="p-3">المعنى</th><th class="p-3">الشرح ومثال عملي</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">S</td><td class="p-3 font-bold">Substitute (بدّل / الاستبدال)</td><td class="p-3">استبدال عنصر بآخر أفضل؛ مثل استبدال الكتب الورقية بكتب إلكترونية أو السكر بمحليات طبيعية.</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">C</td><td class="p-3 font-bold">Combine (أضف / الدمج)</td><td class="p-3">دمج فكرتين أو منتجين معاً؛ مثل دمج الهاتف بالكاميرا والإنترنت، أو مقهى مع مكتبة دراسية.</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">A</td><td class="p-3 font-bold">Adapt (وفّق / التكييف)</td><td class="p-3">تكييف منتج ليلائم بيئة أو فئة جديدة؛ مثل تكييف تطبيقات التوصيل لتوصيل الأدوية لكبار السن.</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">M</td><td class="p-3 font-bold">Magnify / Modify (كبّر / التعديل)</td><td class="p-3">تكبير ميزة أو تعديل الشكل والحجم؛ مثل مضاعفة سعة بطارية الهاتف أو تقديم عبوات عائلية.</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">P</td><td class="p-3 font-bold">Put to Other Uses (أعد استخدام)</td><td class="p-3">توظيف المنتج في غرض جديد؛ مثل استخدام الإطارات القديمة في ألعاب الحدائق.</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">E</td><td class="p-3 font-bold">Eliminate (أزل / الحذف)</td><td class="p-3">إزالة جزء غير ضروري لتبسيط المنتج؛ مثل حذف الأسلاك من السماعات (سماعات لاسلكية).</td></tr>
+                                <tr><td class="p-3 text-center font-black text-primary-700 dark:text-primary-400">R</td><td class="p-3 font-bold">Rearrange / Reverse (أعد ترتيب / اعكس)</td><td class="p-3">تغيير التسلسل أو عكسه؛ مثل الدفع قبل الأكل في مطاعم الوجبات السريعة أو التعليم المعكوس.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 6 ==================== -->
+                <section id="unit-6" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٦</span>
+                        أسلوب الاسترخاء الذهني والبدني <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 49 – 50)</span>
+                    </h2>
+
+                    <blockquote class="bg-[#fdfaf1] dark:bg-dark-card p-4 rounded-lg border-r-4 border-primary-600 mb-5 italic">
+                        يقول <strong class="not-italic">مايكل لابوف</strong>: «إن سلوكنا قد يحدد حالتنا الذهنية، مما يجعل محاولتنا للاسترخاء البدني وسيلة ناجحة للاسترخاء الذهني الذي هو أساس التفكير الإبداعي».
+                    </blockquote>
+
+                    <ul class="space-y-2.5 font-sans text-sm">
+                        <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>1. ارتداء الملابس المريحة:</strong> يزيل التوتر الجسدي ويهيئ الدماغ للراحة الذهنية.</li>
+                        <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>2. التخيل والجلوس بمكان هادئ جميل:</strong> يعزل العقل عن الضوضاء وينشّط الخيال الإيجابي.</li>
+                        <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>3. الاسترخاء والتنفس بعمق:</strong> يهدئ الجهاز العصبي ويرفع صفاء الذهن.</li>
+                        <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>4. أطلق العنان لأفكارك لمدة عشر دقائق:</strong> يتيح تدفق الأفكار بحرية دون رقابة أو تقييد.</li>
+                        <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>5. تحويل الفكرة إلى طيور تحلق في سماء عقلك لتختفي في الأفق:</strong> لتفريغ الذهن من الأفكار المشتتة وإفساح المجال لأفكار إبداعية جديدة.</li>
+                    </ul>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 7 ==================== -->
+                <section id="unit-7" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٧</span>
+                        أدوات التفكير الإبداعي <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 50 – 52)</span>
+                    </h2>
+
+                    <div class="mb-6">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-2">1. مخطط السمكة — الأثر والسبب (Ishikawa)</h3>
+                        <p class="mb-3 text-justify">
+                            ابتكره خبير مراقبة الجودة الياباني <span class="term-badge">كارو إيشيكاوا</span> بجامعة طوكيو لتمييز وترتيب أسباب حدوث مشكلة ما. <strong>خطواته:</strong> (1) كتابة المشكلة داخل دائرة على الجانب الأيمن (<strong>رأس السمكة</strong>) ومد خط مستقيم لليسار (<strong>ذيل السمكة</strong>)، (2) رسم خطوط بزاوية <strong>45 درجة</strong> لكتابة الأسباب؛ بحيث تُسجّل <strong>الأقل تعقيداً قرب الرأس</strong> و<strong>الأكثر تعقيداً قرب الذيل</strong>.
+                        </p>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-300 dark:border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 760 270" class="w-full min-w-[540px] h-auto font-sans" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="25,135 75,100 75,170" fill="#8b5a2b" opacity="0.85"/>
+                                <text x="60" y="190" font-size="11" fill="#8b5a2b" text-anchor="middle" font-weight="bold">ذيل السمكة (الأكثر تعقيداً)</text>
+                                <line x1="75" y1="135" x2="610" y2="135" stroke="#5c3317" stroke-width="5"/>
+                                <path d="M610,85 Q745,135 610,185 Z" fill="#704214"/>
+                                <text x="655" y="128" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">ضعف مستوى</text>
+                                <text x="655" y="148" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">التعليم</text>
+                                <text x="655" y="204" font-size="11" fill="#8b5a2b" text-anchor="middle" font-weight="bold">رأس السمكة (المشكلة)</text>
+                                <line x1="200" y1="38" x2="265" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="145" y="12" width="105" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="197" y="30" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">المدرسون</text>
+                                <line x1="350" y1="38" x2="415" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="298" y="12" width="100" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="348" y="30" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">الطلبة</text>
+                                <line x1="500" y1="38" x2="565" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="440" y="12" width="120" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="500" y="30" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">الوسائل التعليمية</text>
+                                <line x1="200" y1="232" x2="265" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="142" y="232" width="115" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="200" y="250" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">المناهج والمباني</text>
+                                <line x1="350" y1="232" x2="415" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="298" y="232" width="100" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="348" y="250" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">الأسرة</text>
+                                <line x1="500" y1="232" x2="565" y2="135" stroke="#8b5a2b" stroke-width="3"/>
+                                <rect x="448" y="232" width="105" height="26" rx="6" fill="#efe8dd" stroke="#8b5a2b"/>
+                                <text x="500" y="250" font-size="12" fill="#3e2723" text-anchor="middle" font-weight="bold">الإداريون</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">2. التفكير العكسي أو بالمقلوب</h4>
+                            <p class="text-slate-700 dark:text-slate-300">عكس الوضع القائم لإيجاد فكرة جديدة. <strong>مثال الكتاب:</strong> الوضع القائم: الناس يقرأون من الهاتف أو الحاسوب ← التفكير العكسي: <strong>التليفون يقرأ الناس</strong>.</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">3. المبالغة والتضخيم</h4>
+                            <p class="text-slate-700 dark:text-slate-300"><strong>مثال الكتاب:</strong> القائد يراقب الموظفين طوال الوقت ← <strong>النتائج:</strong> جعل جدران المكاتب زجاجية، ووضع آلات تصوير تبث أداء الموظفين طوال عملهم.</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">4. مهارة التخيل وإطلاق العنان للخيال</h4>
+                            <p class="text-slate-700 dark:text-slate-300">إطلاق العنان للأفكار دون النظر للارتباطات والقواعد المنطقية أو الواقعية. <strong>أمثلة الكتاب:</strong> حوار بين فيل ونملة في غابة، رحلة في رأس صرصور، تخيّل أنك في عام 2050.</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700">
+                            <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">5. استراتيجية تألف الأشتات (Synectic)</h4>
+                            <p class="text-slate-700 dark:text-slate-300">تعتمد على <strong>جعل المألوف غريباً</strong>. <strong>أمثلة الكتاب (جدول 3-5):</strong> أبواب بمفاتيح ← <strong>أبواب بلا مفاتيح</strong>؛ مكيف بريموت ← <strong>مكيف بلا ريموت</strong>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 8 ==================== -->
+                <section id="unit-8" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٨</span>
+                        تقييم الأفكار وانتقاء الأفضل <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 53 – 55)</span>
+                    </h2>
+
+                    <p class="mb-5 text-justify">
+                        <span class="term-badge">تقييم الأفكار الإبداعية:</span> عملية تحليلية تهدف إلى دراسة الفكرة من جميع الجوانب للتأكد من قدرتها على التحول إلى مشروع عملي ومستدام، وفق أربعة معايير رئيسية (مثال الكتاب: <em>تطبيق ذكي لتوصيل وجبات صحية</em>):
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-t-4 border-blue-600 shadow-sm">
+                            <h3 class="font-bold text-base text-primary-900 dark:text-white mb-1">1. قابليتها للتطبيق العملي (Feasibility)</h3>
+                            <p class="text-slate-700 dark:text-slate-300 mb-2">قدرة الفكرة على التحول إلى مشروع فعلي ضمن الموارد والوقت والقدرات التقنية والتنظيمية.</p>
+                            <ul class="list-disc list-inside text-xs space-y-1 text-slate-600 dark:text-slate-300">
+                                <li>توفر الموارد (مالية، بشرية، تقنية).</li>
+                                <li>القدرة على التنفيذ ضمن إمكانيات الفريق.</li>
+                                <li>تعقيد العملية التشغيلية وسهولة التنفيذ.</li>
+                                <li>القدرة على التكيف مع المعوقات والظروف غير المتوقعة.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-t-4 border-emerald-600 shadow-sm">
+                            <h3 class="font-bold text-base text-primary-900 dark:text-white mb-1">2. جدواها الاقتصادية (Viability)</h3>
+                            <p class="text-slate-700 dark:text-slate-300 mb-2">قدرة الفكرة على تحقيق أرباح مستدامة وتغطية التكاليف وتحقيق قيمة مضافة.</p>
+                            <ul class="list-disc list-inside text-xs space-y-1 text-slate-600 dark:text-slate-300">
+                                <li>توقع الإيرادات مقابل التكاليف التشغيلية.</li>
+                                <li>القدرة على جذب العملاء والدخل المتوقع.</li>
+                                <li>معدل العائد على الاستثمار (<strong>ROI</strong>) وفترة استرداد رأس المال.</li>
+                                <li>القدرة على مواجهة المخاطر المالية المحتملة.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-t-4 border-amber-600 shadow-sm">
+                            <h3 class="font-bold text-base text-primary-900 dark:text-white mb-1">3. ملاءمتها لاحتياجات السوق (Market Fit)</h3>
+                            <p class="text-slate-700 dark:text-slate-300 mb-2">مدى تلبية الفكرة لاحتياجات العملاء الفعلية واستعداد السوق لتبنّي المنتج.</p>
+                            <ul class="list-disc list-inside text-xs space-y-1 text-slate-600 dark:text-slate-300">
+                                <li>وجود حاجة حقيقية أو مشكلة يحلها المنتج.</li>
+                                <li>حجم السوق المحتمل واستعداد العملاء للشراء.</li>
+                                <li>توافق المنتج مع توجهات السوق الحالية والمستقبلية.</li>
+                                <li>قبول العملاء وتأثير التسويق في تحفيز الطلب.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-t-4 border-purple-600 shadow-sm">
+                            <h3 class="font-bold text-base text-primary-900 dark:text-white mb-1">4. توافقها مع مهارات وخبرات الفريق (Personal Fit)</h3>
+                            <p class="text-slate-700 dark:text-slate-300 mb-2">قدرة الفريق أو رائد الأعمال على إدارة وتنفيذ الفكرة بنجاح وفق مهاراته وخبراته.</p>
+                            <ul class="list-disc list-inside text-xs space-y-1 text-slate-600 dark:text-slate-300">
+                                <li>معرفة الفريق بالصناعة أو المجال.</li>
+                                <li>وجود خبرات في الإدارة، التسويق، التمويل، التقنية.</li>
+                                <li>استعداد الفريق لتحمل المسؤولية والالتزام بالوقت والطاقة.</li>
+                                <li>التوافق مع أهداف وأولويات رائد الأعمال الشخصية والمهنية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 9 ==================== -->
+                <section id="unit-9" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">٩</span>
+                        أهمية تقييم الأفكار <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 55)</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans text-sm mb-4">
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>1. تقليل المخاطر:</strong> تحديد العقبات والمشكلات المحتملة قبل استثمار الوقت والمال.</div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>2. اختيار الأنسب:</strong> ترتيب الأفكار حسب قدرتها على النجاح والربحية.</div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>3. تحسين الفكرة:</strong> توفير ملاحظات عملية من السوق والعملاء لتطويرها وجعلها أكثر قوة وجاذبية.</div>
+                        <div class="p-4 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>4. اتخاذ قرار استراتيجي:</strong> منح رائد الأعمال أساساً منطقياً لاتخاذ قرارات واضحة ومدروسة قبل التنفيذ.</div>
+                    </div>
+                    <p class="font-sans text-sm font-bold text-primary-900 dark:text-primary-200 bg-primary-100/70 dark:bg-dark-card p-3.5 rounded border-r-4 border-primary-700">
+                        «التقييم ليس أداة لإلغاء الأفكار، بل وسيلة لتقويتها وتحويلها إلى مشاريع قابلة للتطبيق والنجاح التجاري».
+                    </p>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 10 ==================== -->
+                <section id="unit-10" class="fade-in-up scroll-mt-24 mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">١٠</span>
+                        الأدوات الشائعة لتقييم الأفكار الإبداعية <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 55 – 71)</span>
+                    </h2>
+
+                    <!-- 1. قوائم التحقق -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">أولاً: قوائم التحقق (Checklists | ص 55 – 60)</h3>
+                        <p class="mb-3 text-justify">أداة منهجية لتقييم الأفكار عبر أسئلة ومعايير محددة مسبقاً لضمان شمولية التحليل وسهولة المقارنة، وتشمل ثلاثة نماذج في الكتاب:</p>
+                        <ul class="space-y-2.5 font-sans text-sm">
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>1. أداة تقييم ملاءمة الفكرة الريادية (LaunchSite Solutions):</strong> للمقارنة بين عدة أفكار (BI1–BI4) عبر 13 سؤالاً بدرجة من <strong>1 (أضعف توافق)</strong> إلى <strong>3 (أعلى توافق)</strong>، وتُختار الفكرة ذات أعلى مجموع نقاط.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>2. أداة تقييم فكرة مشروع أو منتج (Princeton Creative Research):</strong> قائمة من 14 سؤالاً نقدياً منهجياً لتحديد منطقية الفكرة وجدواها واستعداد السوق والمنافسين.</li>
+                            <li class="p-3.5 bg-white dark:bg-dark-card rounded-lg border border-primary-200 dark:border-slate-700"><strong>3. أداة تقييم فكرة منتج جديد (21-Point Invention Checklist):</strong> 21 نقطة موزعة على 4 مجالات: <strong>المعايير العامة</strong> (القانونية، البيئة، الأمان، الجودة)، <strong>معايير الصناعة</strong> (المنافسون، السعر)، <strong>معايير السوق</strong> (الحاجة، الموسمية)، و<strong>معايير المنتج نفسه</strong> (التكلفة، الصيانة، الضمان، التغليف).</li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. SWOT -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ثانياً: تحليل SWOT الرباعي (ص 61 – 66)</h3>
+                        <p class="mb-3 text-justify">يحلل <strong>البيئة الداخلية</strong> (تخضع لرقابة المنظمة: نقاط القوة S ونقاط الضعف W) و<strong>البيئة الخارجية</strong> (لا تخضع لرقابتها: الفرص O بشقيها العام والخاص — والخاصة أهم من العامة — والتهديدات T).</p>
+                        <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700 mb-3">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">الخلية</th><th class="p-3">الاستراتيجية</th><th class="p-3">الشرح</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">خلية 1 (SO)</td><td class="p-3 font-bold">هجومية</td><td class="p-3">قوة داخلية + فرص بيئية؛ تُعتمد في أفضل حالات المنظمة لاستغلال الفرص.</td></tr>
+                                    <tr><td class="p-3 font-bold">خلية 2 (ST)</td><td class="p-3 font-bold">دفاعية</td><td class="p-3">قوة داخلية + تهديدات خارجية؛ تستخدم قوتها للتكيف وبناء فرص في مجالات أخرى.</td></tr>
+                                    <tr><td class="p-3 font-bold">خلية 3 (WO)</td><td class="p-3 font-bold">علاجية</td><td class="p-3">ضعف داخلي + فرص بيئية؛ تعالج ضعفها (كالاندماج أو التنويع الخارجي أو هيكلة التسويق).</td></tr>
+                                    <tr><td class="p-3 font-bold">خلية 4 (WT)</td><td class="p-3 font-bold">انسحاب (انكماش)</td><td class="p-3">أسوأ موقف (ضعف + تهديدات)؛ تقلص عملياتها وتكاليفها وتعاود العمل بعد تحسن الظروف (لا تصفية كاملة).</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs font-sans text-slate-600 dark:text-slate-400">
+                            <strong>مثال الكتاب (شركة حاسبات ريادية ص 65–66):</strong> الفرص (شبكات LAN، الإنترنت، التدريب) | التهديدات (شراء الكمبيوتر كجهاز منزلي دون حاجة لدعم) | القوة (معرفة الأنظمة وعلاقة مباشرة بالزبائن) | الضعف (ارتفاع التكلفة وأسعار المنافسين الأقل ومحدودية الإعلان).
+                        </p>
+                    </div>
+
+                    <!-- 3. النماذج الأولية -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ثالثاً: النماذج الأولية (Prototypes / MVPs | ص 67 – 71)</h3>
+                        <p class="mb-3 text-justify">إنشاء نسخ أولية لاختبار المنتج وتطويره قبل التصميم النهائي (تاريخياً: ليوناردو دافنشي، الأخوان رايت، هيربرت فوكلر بالستينيات، وكارل ديكارد بأواخر الثمانينيات).</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                            <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                <h4 class="font-bold text-primary-900 dark:text-white mb-2">أنواع النماذج الأولية العشرة:</h4>
+                                <ul class="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                                    <li><strong>الرسومات والمخططات:</strong> أبسط الأشكال على الورق.</li>
+                                    <li><strong>النماذج المادية:</strong> نسخ مصغرة ورقية أو أكثر تعقيداً.</li>
+                                    <li><strong>الطباعة ثلاثية الأبعاد والنمذجة السريعة.</strong></li>
+                                    <li><strong>الإطارات السلكية (Wireframes):</strong> تخطيطات رقمية للبرامج ومواقع الويب.</li>
+                                    <li><strong>الواقع الافتراضي أو المعزز (VR/AR).</strong></li>
+                                    <li><strong>نماذج الجدوى:</strong> لاختبار ميزات إضافية لاحقة.</li>
+                                    <li><strong>نماذج العمل:</strong> أكثر تعقيداً لاختبار عمل المنتج ميكانيكياً.</li>
+                                    <li><strong>نماذج الفيديو الأولية:</strong> محاكاة وفيديو متحرك.</li>
+                                    <li><strong>الأفقية:</strong> تُظهر واجهة البرنامج والقوائم من منظور المستخدم.</li>
+                                    <li><strong>العمودية (الرأسية):</strong> نماذج «خلفية» رقمية لقواعد البيانات ووظائف البرامج.</li>
+                                </ul>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                    <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">خطوات النمذجة الأولية الخمس:</h4>
+                                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                                        <li>تحديد الرؤية.</li>
+                                        <li>تحديد الميزات الرئيسية.</li>
+                                        <li>إنتاج النموذج الأولي.</li>
+                                        <li>الاختبار والتحسين.</li>
+                                        <li>العرض والموافقة من أصحاب المصلحة.</li>
+                                    </ol>
+                                </div>
+                                <div class="bg-primary-50/70 dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                                    <h4 class="font-bold text-primary-900 dark:text-white mb-1.5">فوائد النمذجة الأولية الخمس (ص 71):</h4>
+                                    <ul class="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                                        <li>تحسين تصميم المنتج وكشف المشكلات مبكراً.</li>
+                                        <li>وقت أسرع للوصول إلى السوق.</li>
+                                        <li>انخفاض التكاليف (المادية وتكاليف الوقت).</li>
+                                        <li>تحسين تجربة المستخدم ورضا العملاء.</li>
+                                        <li>تحسين التواصل والتعاون بين أصحاب المصلحة والمطورين والمستثمرين.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. استشارات الخبراء -->
+                    <div>
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-2">رابعاً: استشارات الخبراء وتحليل السوق (ص 55)</h3>
+                        <p class="font-sans text-sm bg-white dark:bg-dark-card p-4 rounded-lg border border-primary-200 dark:border-slate-700">
+                            عرض الفكرة على مختصين وأصحاب خبرة في القطاع وجمع بيانات ميدانية عن الطلب والمنافسين والأسعار قبل التنفيذ؛ مثل استشارة طبيب ومصمم مناهج واستبيان الطلبة قبل إطلاق منصة تعليمية طبية.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-primary-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==================== UNIT 11 ==================== -->
+                <section id="unit-11" class="fade-in-up scroll-mt-24 mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-800 dark:bg-dark-card dark:text-primary-300 px-3 py-1 rounded text-lg border border-primary-300 dark:border-slate-600">١١</span>
+                        تصنيفات الابتكار وجداول المقارنة <span class="text-sm font-normal text-primary-600 dark:text-primary-400">(ص 28 – 33)</span>
+                    </h2>
+
+                    <!-- أ. نجم -->
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">أ. أنواع الابتكار حسب نجم (2003)</h3>
+                        <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">وجه المقارنة</th><th class="p-3">الابتكار الجذري (الاختراق)</th><th class="p-3">الابتكار التحسيني التدريجي</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">التعريف</td><td class="p-3">يشمل تغيير كل ما سبق، ويُظهر تغييراً جذرياً في نمط الحياة وخارج إطار الحالة القائمة.</td><td class="p-3">تغييرات بسيطة متتالية ومستمرة ضمن الحالة القائمة.</td></tr>
+                                    <tr><td class="p-3 font-bold">الاستمرارية</td><td class="p-3">يستغرق فترات طويلة للانتشار وتوجد فترات انقطاع بين كل ابتكار جذري وآخر.</td><td class="p-3">لا يعاني من الانقطاع ويُظهر تطوراً دائماً.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ب. سولمون وستوارت -->
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ب. تصنيف سولمون وستوارت (Solomon & Stuart)</h3>
+                        <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">النوع</th><th class="p-3">التعريف</th><th class="p-3">أمثلة الكتاب</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">1. الابتكارات المستمرة</td><td class="p-3">تغيرات بسيطة تدريجية لتحسين المنتج وإحداث تغيير بالنسبة للزبون.</td><td class="p-3">تغيير نكهات الحليب المصنّع.</td></tr>
+                                    <tr><td class="p-3 font-bold">2. المستمرة الديناميكية</td><td class="p-3">إحداث تغييرات عميقة وكبيرة في المنتج.</td><td class="p-3">التغييرات المستمرة في الهواتف الخلوية، تطوير الحواسيب.</td></tr>
+                                    <tr><td class="p-3 font-bold">3. الابتكارات المتقطعة</td><td class="p-3">تنشئ تغييرات رئيسية فيما قبلها وتغير أسلوب حياة الأفراد والمجتمعات.</td><td class="p-3">ابتكار السيارات، الهواتف، الطائرات، الحاسوب.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ج. الابتكار الحكومي -->
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">ج. الابتكار الحكومي (الطراونة وآخرون، 2022)</h3>
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg border-r-4 border-primary-600 space-y-2 text-base">
+                            <p><strong>التعريف:</strong> خدمة جديدة أو محسّنة بشكل كبير في القطاع العام ومنهجية للتواصل وعملية وطريقة تنظيمية؛ وهو مجمل العمليات التي تقوم بها الحكومة لتقديم أفضل وأجود الخدمات لمواطنيها لكسب ثقتهم وتلبية احتياجاتهم.</p>
+                            <p class="font-sans text-sm"><strong>لماذا أصبح مقياساً معتمداً للمقارنة بين البلدان؟</strong> لأنه يفعل الخدمات الحكومية، ويعزز الثقة بين المؤسسات والمواطنين، ويخفض تكلفة الوقت والجهد، ويحقق الكفاءة والجودة، ويسهم في تحقيق <strong>الميزة التنافسية في الأداء الحكومي على مستوى العالم</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- د. حسب الزبون -->
+                    <div class="mb-7">
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">د. تصنيف الابتكار حسب الزبون (نجم، 2003)</h3>
+                        <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">النوع</th><th class="p-3">المعنى</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">1. ابتكارات العزلة (Isolation)</td><td class="p-3">تطور في الشركة والمنتج دون أي علاقة للسوق أو الزبون.</td></tr>
+                                    <tr><td class="p-3 font-bold">2. ابتكارات الإتباع (Following)</td><td class="p-3">تتلمس احتياجات السوق والزبون عبر بحوث رسمية وغير رسمية وتطور المنتج دون الرجوع للزبون مباشرة.</td></tr>
+                                    <tr><td class="p-3 font-bold">3. ابتكارات التشكيل (Shaping)</td><td class="p-3">تتبع التطور التكنولوجي وتطور المنتج دون الرجوع للزبون على افتراض أن كل ما هو حديث هو الأفضل دائماً.</td></tr>
+                                    <tr><td class="p-3 font-bold">4. ابتكارات التفاعل (Interacting)</td><td class="p-3">تغييرات وتطورات تحدث نتيجة التفاعل بين الشركة وتلبية احتياجات السوق والزبون بحيث تكون العملية <strong>تشاركية</strong>.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- هـ. تصنيف المنظمات -->
+                    <div>
+                        <h3 class="text-xl font-sans font-bold text-primary-800 dark:text-primary-300 mb-3">هـ. تصنيف المنظمات حسب قدرتها على الابتكار</h3>
+                        <div class="overflow-x-auto rounded-lg border border-primary-300 dark:border-slate-700">
+                            <table class="w-full text-sm font-sans text-right">
+                                <thead class="bg-primary-700 text-white">
+                                    <tr><th class="p-3">نمط المنظمة</th><th class="p-3">الخصائص</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-primary-200 dark:divide-slate-700 bg-white dark:bg-dark-card">
+                                    <tr><td class="p-3 font-bold">1. الابتكاري القائد</td><td class="p-3">الشركات القائمة بالحركة الأولى ولها سبق الابتكار.</td></tr>
+                                    <tr><td class="p-3 font-bold">2. الابتكاري المقلد</td><td class="p-3">تعتمد على المصدر الابتكاري الأصلي (القائد) وتُحدث تحسينات أو تعديلات بسيطة لطرح منتج بمزايا أفضل أو سعر أقل.</td></tr>
+                                    <tr><td class="p-3 font-bold">3. المقلد الاستنساخي</td><td class="p-3">تدخل السوق متأخرة بعد التأكد من نجاح المنتج، تخفض التكلفة وتسوقه إعلامياً بقوة، وقد تواجه صعوبات لأن الأولوية للشركة الأم.</td></tr>
+                                    <tr><td class="p-3 font-bold">4. النمط غير المتكيف</td><td class="p-3">شركات لا تستطيع مواجهة الابتكار الجديد وتضطر للانسحاب من السوق أو تصفية الأعمال أو التخلص من بعض نشاطاتها لتجنب الخسارة.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Simple Footer -->
+                <footer class="mt-12 pt-6 border-t border-primary-200 dark:border-slate-700 text-center font-sans text-xs text-slate-500 dark:text-slate-400">
+                    <p class="font-bold text-primary-800 dark:text-primary-300">الريادة والابتكار — إعداد: قيس الجازي</p>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        try {
+            if (localStorage.getItem('ei_simple_theme') === 'dark') htmlEl.classList.add('dark');
+        } catch(e) {}
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            try { localStorage.setItem('ei_simple_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light'); } catch(e) {}
+        });
+
+        const progressBar = document.getElementById('progress-bar');
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
